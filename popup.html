@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body {
+            width: 300px;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+        h2 {
+            margin: 0 0 15px 0;
+            color: #ff6900;
+        }
+        .status {
+            padding: 10px;
+            background: #f0f0f0;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        .button {
+            background: #ff6900;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+        }
+        .button:hover {
+            background: #e55a00;
+        }
+    </style>
+</head>
+<body>
+    <h2>淘宝商品抓取</h2>
+    <div class="status">
+        <p>插件已启用，请访问淘宝商品页面查看console输出。</p>
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        <label for="reportUrl" style="display: block; margin-bottom: 5px; font-weight: bold;">上报地址:</label>
+        <input type="url" id="reportUrl" placeholder="请输入上报API地址"
+               style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+        <button class="button" id="saveUrl" style="margin-top: 5px; font-size: 12px;">保存配置</button>
+    </div>
+
+    <button class="button" id="openConsole">打开开发者控制台</button>
+
+    <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "淘宝/天猫商品抓取插件",
+  "version": "1.0",
+  "description": "抓取淘宝和天猫商品SKU信息和详细描述",
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "webRequest",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://*.taobao.com/*",
+    "https://*.tmall.com/*",
+    "https://h5api.m.taobao.com/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://item.taobao.com/*",
+        "https://detail.tmall.com/*",
+        "https://world.taobao.com/*",
+        "https://world.tmall.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "淘宝/天猫商品抓取"
+  }
+}
